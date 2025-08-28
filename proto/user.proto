@@ -9,6 +9,9 @@ service UserServiceGrpc {
     rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
     rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
     rpc FindByLink(FindByLinkRequest) returns (FindByLinkResponse);
+    rpc GetUserByEmail(GetUserByEmailRequest) returns (GetUserByEmailResponse);
+    rpc UpdateRefreshToken(UpdateRefreshTokenRequest) returns (UpdateRefreshTokenResponse);
+    rpc ClearRefreshToken(ClearRefreshTokenRequest) returns (ClearRefreshTokenResponse);
 }
 
 message User {
@@ -23,6 +26,31 @@ message User {
     string hashedRefreshToken = 9;
     string activationLink = 10;
     string phone = 11;
+}
+
+message ClearRefreshTokenRequest {
+    int32 id = 1;
+}
+
+message ClearRefreshTokenResponse {
+    User user = 1;
+}
+
+message UpdateRefreshTokenRequest {
+    int32 id = 1;
+    string hashedRefreshToken = 2;
+}
+
+message UpdateRefreshTokenResponse {
+    User user = 1;
+}
+
+message GetUserByEmailRequest {
+    string email = 1;
+}
+
+message GetUserByEmailResponse {
+    User user = 1;
 }
 
 message CreateUserRequest {

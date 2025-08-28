@@ -13,6 +13,7 @@ import { ConfigModule } from '@nestjs/config';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    AuthModule,
     UsersModule,
     SubscriptionsModule,
     ArticlesModule,
@@ -21,7 +22,6 @@ import { ConfigModule } from '@nestjs/config';
     LikesModule,
     TagsModule,
     TagsArticlesModule,
-    AuthModule,
   ],
   controllers: [],
   providers: [],

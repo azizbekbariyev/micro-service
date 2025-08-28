@@ -15,6 +15,9 @@ export class Comment {
     @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
     createdAt: Date;
 
+    @Column()
+    articleId: number;
+
     @ManyToOne(() => Article, article => article.comments)
     @JoinColumn({ name: 'articleId' })
     article: Article;

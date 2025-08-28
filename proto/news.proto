@@ -166,7 +166,7 @@ message DeleteCommentRequest {
 }
 
 message DeleteCommentResponse {
-    Comment comment = 1;
+    int32 id = 1;
 }
 
 service TagsArticlesServiceGrpc {

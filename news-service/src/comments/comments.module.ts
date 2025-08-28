@@ -17,7 +17,7 @@ import { join } from 'path';
         options: {
           package: 'user',
           protoPath: join(__dirname, '../../../proto/user.proto'),
-          url: 'user-service:50052',
+          url: '0.0.0.0:50052',
         },
       },
     ]),

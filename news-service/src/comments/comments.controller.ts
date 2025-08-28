@@ -9,28 +9,27 @@ export class CommentsController {
   constructor(private readonly commentsService: CommentsService) {}
 
   @GrpcMethod('CommentsServiceGrpc', 'CreateComment')
-
-  create(@Body() createCommentDto: CreateCommentDto) {
-    return this.commentsService.create(createCommentDto);
+  create(data: CreateCommentDto) {
+    return this.commentsService.create(data);
   }
 
   @GrpcMethod('CommentsServiceGrpc', 'GetAllComments')
-  findAll() {
+  findAll(_:any) {
     return this.commentsService.findAll();
   }
 
   @GrpcMethod('CommentsServiceGrpc', 'GetComment')
-  findOne(@Param('id') id: string) {
-    return this.commentsService.findOne(+id);
+  findOne(data:{id:number}) {
+    return this.commentsService.findOne(data.id);
   }
 
   @GrpcMethod('CommentsServiceGrpc', 'UpdateComment')
-  update(@Param('id') id: string, @Body() updateCommentDto: UpdateCommentDto) {
-    return this.commentsService.update(+id, updateCommentDto);
+  update(data: { id: number } & UpdateCommentDto) {
+    return this.commentsService.update(data.id, data);
   }
 
   @GrpcMethod('CommentsServiceGrpc', 'DeleteComment')
-  remove(@Param('id') id: string) {
-    return this.commentsService.remove(+id);
+  remove(data: {id:number}) {
+    return this.commentsService.remove(data.id);
   }
 }

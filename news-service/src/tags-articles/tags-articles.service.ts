@@ -67,7 +67,6 @@ export class TagsArticlesService {
 
   async findAll() {
     const relations = await this.tagsArticleRepository.find({});
-    console.log(relations);
     return {
       relations,
     }

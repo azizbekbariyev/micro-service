@@ -22,6 +22,10 @@ export class LikesService {
     private readonly articlesService: ArticlesService,
   ) {};
 
+  onModuleInit() {
+    this.userServiceClient = this.client.getService<UserServiceClient>('UserServiceGrpc');
+  }
+
 
   async create(createLikeDto: CreateLikeDto) {
     const user = await this.userServiceClient.GetUserById({id: createLikeDto.userId});
@@ -32,15 +36,25 @@ export class LikesService {
     if (!user) {
       throw new Error('User not found');
     }
-    return this.likeRepository.save(createLikeDto);
+    const like = this.likeRepository.create(createLikeDto);
+    await this.likeRepository.save(like);
+    return {
+      like
+    }
   }
 
-  findAll() {
-    return this.likeRepository.find();
+  async findAll() {
+    const likes = await this.likeRepository.find();
+    return {
+      likes
+    }
   }
 
-  findOne(id: number) {
-    return this.likeRepository.findOneBy({id});
+  async findOne(id: number) {
+    const like = await this.likeRepository.findOneBy({id});
+    return {
+      like
+    }
   }
 
   async update(id: number, updateLikeDto: UpdateLikeDto) {
@@ -56,10 +70,16 @@ export class LikesService {
         throw new Error('Article not found');
       }
     }
-    return this.likeRepository.update(id, updateLikeDto);
+    const like = await this.likeRepository.update(id, updateLikeDto);
+    return {
+      like
+    }
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} like`;
+  async remove(id: number) {
+    await this.likeRepository.delete(id);
+    return {
+      id
+    }
   }
 }

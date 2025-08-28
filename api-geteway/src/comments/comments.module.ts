@@ -11,9 +11,9 @@ import { join } from 'path';
         name: 'COMMENTS_SERVICE',
         transport: Transport.GRPC,
         options: {
-          url: '0.0.0.0:50051',
+          url: '0.0.0.0:50053',
           package: 'news',
-          protoPath: join(__dirname, '../../../proto/news.proto'),
+          protoPath: join(process.cwd(), '/../proto/news.proto'),
         },
       },
     ])

@@ -65,7 +65,6 @@ export class ArticlesService {
 
   async findOne(id: number) {
     const article = await this.articleRepository.findOneBy({ id });
-    console.log(article, "articles", id, "ID")
     return {
       article,
     }

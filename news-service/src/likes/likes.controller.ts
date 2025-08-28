@@ -9,27 +9,27 @@ export class LikesController {
   constructor(private readonly likesService: LikesService) {}
 
   @GrpcMethod('LikesServiceGrpc', 'CreateLike')
-  create(@Body() createLikeDto: CreateLikeDto) {
-    return this.likesService.create(createLikeDto);
+  create(data: CreateLikeDto) {
+    return this.likesService.create(data);
   }
 
   @GrpcMethod('LikesServiceGrpc', 'GetAllLikes')
-  findAll() {
+  findAll(_:any) {
     return this.likesService.findAll();
   }
 
   @GrpcMethod('LikesServiceGrpc', 'FindOneLike')
-  findOne(@Param('id') id: string) {
-    return this.likesService.findOne(+id);
+  findOne(data:{id:number}) {
+    return this.likesService.findOne(data.id);
   }
 
   @GrpcMethod('LikesServiceGrpc', 'UpdateLike')
-  update(@Param('id') id: string, @Body() updateLikeDto: UpdateLikeDto) {
-    return this.likesService.update(+id, updateLikeDto);
+  update(data: { id: number } & UpdateLikeDto) {
+    return this.likesService.update(data.id, data);
   }
 
   @GrpcMethod('LikesServiceGrpc', 'RemoveLike')
-  remove(@Param('id') id: string) {
-    return this.likesService.remove(+id);
+  remove(data:{id:number}) {
+    return this.likesService.remove(data.id);
   }
 }

@@ -7,7 +7,6 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
-import { Request, Response } from 'express';
 import type { ClientGrpc } from '@nestjs/microservices';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
@@ -18,7 +17,7 @@ interface UserServiceClient {
   CreateUser(data: CreateUserDto): any;
   FindByLink(data: { link: string }): any;
   UpdateUser(data: { id: number; [key: string]: any }): any;
-  FindByEmail(data: { email: string }): any;
+  GetUserByEmail(data: { email: string }): any;
   FindById(data: { id: number }): any;
   UpdateRefreshToken(data: { id: number; hashedRefreshToken: string }): any;
   ClearRefreshToken(data: { id: number }): any;
@@ -41,25 +40,26 @@ export class AuthService implements OnModuleInit {
 
   async signin(email: string, password: string) {
     try {
-      console.log(email, password);
       const userResponse = (await firstValueFrom(
-        this.userServiceClient.FindByEmail({ email })
+        this.userServiceClient.GetUserByEmail({ email }),
       )) as any;
 
-      if (!userResponse || !userResponse.id) {
-        throw new UnauthorizedException("User not found");
+      if (!userResponse || !userResponse.user.id) {
+        throw new UnauthorizedException('User not found');
       }
 
-      const user = userResponse;
-      console.log(user);
+      const user = userResponse.user;
 
-      const isPasswordValid = await bcrypt.compare(password, user.password);
+      const isPasswordValid = await bcrypt.compare(
+        password,
+        user.hashedPassword,
+      );
       if (!isPasswordValid) {
-        throw new UnauthorizedException("Invalid password");
+        throw new UnauthorizedException('Invalid password');
       }
 
-      if (!user.isActive) {
-        throw new UnauthorizedException("Invalid password");
+      if (!Boolean(user.isActive) || user.isActive === 'false') {
+        throw new UnauthorizedException('Account is not active');
       }
 
       const { accessToken, refreshToken } = await this.generateTokenUser(user);
@@ -68,66 +68,67 @@ export class AuthService implements OnModuleInit {
       await firstValueFrom(
         this.userServiceClient.UpdateRefreshToken({
           id: user.id,
-          hashedRefreshToken: hashedRefreshToken,
-        })
+          hashedRefreshToken,
+        }),
       );
 
       return {
         success: true,
-        message: "User login successful",
+        message: 'User login successful',
         accessToken,
         refreshToken,
         user: {
           id: user.id,
           email: user.email,
-          fullName: user.fullName,
+          hashedPassword: user.hashedPassword,
           isActive: user.isActive,
           role: user.role,
         },
       };
     } catch (error) {
-      console.error(" User login error:", error.message);
-      throw new UnauthorizedException("Invalid user credentials");
+      console.error(' User login error:', error.message);
+      throw new UnauthorizedException('Invalid user credentials');
     }
   }
 
   async signout(refreshToken: string) {
     try {
       if (!refreshToken) {
-        throw new BadRequestException("Refresh token topilmadi");
+        throw new BadRequestException('Refresh token topilmadi');
       }
 
+      
       const payload = await this.jwtService.verifyAsync(refreshToken, {
-        secret: process.env.REFRESH_TOKEN_KEY,
+        secret: process.env.USER_REFRESH_TOKEN_KEY,
       });
 
       await firstValueFrom(
         this.userServiceClient.ClearRefreshToken({
           id: payload.id,
-        })
+        }),
       );
 
       return {
         success: true,
-        message: "User muvaffaqiyatli logout qilindi",
+        message: 'User muvaffaqiyatli logout qilindi',
       };
     } catch (error) {
-      console.error("User logout error:", error.message);
-      throw new BadRequestException("Logout jarayonida xatolik yuz berdi");
+      console.error('User logout error:', error.message);
+      throw new BadRequestException('Logout jarayonida xatolik yuz berdi');
     }
   }
 
   async refreshToken(refreshToken: string) {
     try {
       const payload = await this.jwtService.verifyAsync(refreshToken, {
-        secret: process.env.REFRESH_TOKEN_KEY,
+        secret: process.env.USER_REFRESH_TOKEN_KEY,
       });
-
+      
       const tokens = await this.generateTokenUser(payload);
 
       return {
         success: true,
-        message: "Tokens refreshed successfully",
+        message: 'Tokens refreshed successfully',
         accessToken: tokens.accessToken,
         refreshToken: tokens.refreshToken,
         user: {
@@ -139,8 +140,8 @@ export class AuthService implements OnModuleInit {
         },
       };
     } catch (error) {
-      console.error("Refresh token error:", error.message);
-      throw new UnauthorizedException("Invalid refresh token");
+      console.error('Refresh token error:', error.message);
+      throw new UnauthorizedException('Invalid refresh token');
     }
   }
 
@@ -151,7 +152,7 @@ export class AuthService implements OnModuleInit {
       });
       return {
         valid: true,
-        message: "Token is valid",
+        message: 'Token is valid',
         user: {
           id: payload.id,
           email: payload.email,
@@ -161,21 +162,22 @@ export class AuthService implements OnModuleInit {
         },
       };
     } catch (error) {
-      console.error("Token validation error:", error.message);
+      console.error('Token validation error:', error.message);
       return {
         valid: false,
-        message: "Invalid token",
+        message: 'Invalid token',
         user: null,
       };
     }
   }
- 
+
+
   async generateTokenUser(user: any) {
     const payload = {
       id: user.id,
       email: user.email,
-      is_active: user.is_active,
-      role: user.role, // Array bo'lishi shart emas
+      is_active: true,
+      role: user.role,
     };
 
     const [accessToken, refreshToken] = await Promise.all([
@@ -188,7 +190,7 @@ export class AuthService implements OnModuleInit {
         expiresIn: process.env.USER_REFRESH_TOKEN_TIME,
       }),
     ]);
-
+    
     return { accessToken, refreshToken };
   }
 }

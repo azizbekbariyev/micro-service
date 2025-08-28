@@ -6,11 +6,13 @@ import {
   HttpStatus,
   UsePipes,
   ValidationPipe,
+  UseGuards,
 } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiResponse, ApiBody } from "@nestjs/swagger";
 import { Observable } from "rxjs";
 import { AuthService } from "./auth.service";
 import { LoginDto, RefreshTokenDto, LogoutDto } from "./dto/create-auth.dto";
+import { JwtAuthGuard } from "src/common/guards/user.guard";
 
 @ApiTags("Authentication")
 @Controller("auth")
@@ -44,38 +46,19 @@ export class AuthController {
   @ApiResponse({
     status: 401,
     description: "Invalid credentials or account not active",
-    schema: {
-      example: {
-        success: false,
-        message: "Invalid user credentials",
-      },
-    },
   })
   login(@Body() loginDto: LoginDto): Observable<any> {
     return this.authService.signin(loginDto);
   }
 
   @Post("refresh")
+  @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: "Refresh Token" })
   @ApiBody({ type: RefreshTokenDto })
   @ApiResponse({
     status: 200,
     description: "Token refreshed successfully",
-    schema: {
-      example: {
-        success: true,
-        message: "Tokens refreshed successfully",
-        accessToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-        refreshToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-        user: {
-          id: 1,
-          email: "user@hospital.com",
-          role: "user",
-          fullName: "Dr. John Smith",
-        },
-      },
-    },
   })
   @ApiResponse({
     status: 401,
@@ -84,20 +67,15 @@ export class AuthController {
   refreshToken(@Body() refreshTokenDto: RefreshTokenDto): Observable<any> {
     return this.authService.refreshToken(refreshTokenDto);
   }
-  
+
   @Post("logout")
+  @UseGuards(JwtAuthGuard) // logout ham guard bilan himoyalangan
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: "User Logout" })
   @ApiBody({ type: LogoutDto })
   @ApiResponse({
     status: 200,
     description: "User logout successful",
-    schema: {
-      example: {
-        success: true,
-        message: "User muvaffaqiyatli logout qilindi",
-      },
-    },
   })
   @ApiResponse({
     status: 400,

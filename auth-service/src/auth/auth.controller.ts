@@ -81,7 +81,7 @@ export class AuthController {
   @GrpcMethod("AuthServiceGrpc", "ValidateToken")
   async validateToken(data: { token: string }) {
     this.logger.log(`🔍 Token validation attempt`);
-
+    
     try {
       const result = await this.authService.validateToken(data.token);
       return result;

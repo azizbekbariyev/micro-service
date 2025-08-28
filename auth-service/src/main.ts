@@ -17,8 +17,8 @@ async function start() {
     app.connectMicroservice<MicroserviceOptions>({
       transport: Transport.GRPC,
       options: {
-        package: 'user',
-        protoPath: join(__dirname, '../../proto/user.proto'),
+        package: 'auth',
+        protoPath: join(__dirname, '../../proto/auth.proto'),
         url: '0.0.0.0:50051',
       },
     });

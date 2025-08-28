@@ -6,6 +6,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { type ClientGrpc } from '@nestjs/microservices';
 import { ArticlesService } from 'src/articles/articles.service';
+import { firstValueFrom } from 'rxjs';
 
 interface UserServiceClient {
   GetUserById(data: { id: number }): any;
@@ -21,24 +22,43 @@ export class CommentsService {
     private client: ClientGrpc, 
     private readonly articlesService: ArticlesService,
   ) {}
+
+  onModuleInit() {
+    this.userServiceClient =
+      this.client.getService<UserServiceClient>('UserServiceGrpc');
+  }
   async create(createCommentDto: CreateCommentDto) {
-    const user = await this.userServiceClient.GetUserById({ id: createCommentDto.userId });
+    const user:any = await firstValueFrom(this.userServiceClient.GetUserById({id: createCommentDto.userId}));
+    console.log("User", user)
     if (!user) {
       throw new Error('User not found');
+    }
+    if(user.role === 'author'){
+      throw new Error('User is an author');
     }
     const article = this.articlesService.findOne(createCommentDto.articleId);
     if (!article) {
       throw new Error('Article not found');
     }
-    return this.commentRepository.save(createCommentDto);
+    const comment = this.commentRepository.create(createCommentDto);
+    const savedComment = await this.commentRepository.save(comment);
+    return {
+      comment: savedComment
+    }
   }
 
-  findAll() {
-    return this.commentRepository.find();
+  async findAll() {
+    const comments = await this.commentRepository.find();
+    return {
+      comments
+    }
   }
 
-  findOne(id: number) {
-    return this.commentRepository.findOneBy({id});
+  async findOne(id: number) {
+    const comment = await this.commentRepository.findOneBy({id});
+    return {
+      comment
+    }
   }
 
   update(id: number, updateCommentDto: UpdateCommentDto) {
@@ -54,10 +74,16 @@ export class CommentsService {
         throw new Error('Article not found');
       }
     }
-    return this.commentRepository.update(id, updateCommentDto);
+    const comment = this.commentRepository.update(id, updateCommentDto);
+    return {
+      comment
+    }
   }
 
-  remove(id: number) {
-    return this.commentRepository.delete(id);
+  async remove(id: number) {
+    await this.commentRepository.delete(id);
+    return {
+      id
+    }
   }
 }

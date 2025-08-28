@@ -10,7 +10,6 @@ export class UsersController {
 
   @GrpcMethod('UserServiceGrpc', 'CreateUser')
   create(data: CreateUserDto) {
-    console.log(data)
     return this.usersService.create(data);
   }
 
@@ -20,8 +19,8 @@ export class UsersController {
   }
 
   @GrpcMethod('UserServiceGrpc', 'GetUserById')
-  @Get(':id')
   findOne(data:{id:number}) {
+    console.log("Data", data.id)
     return this.usersService.findOne(data.id);
   }
 

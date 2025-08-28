@@ -10,7 +10,6 @@ export class CategoriesController {
 
   @GrpcMethod('CategoriesServiceGrpc', 'CreateCategory')
   create(data:CreateCategoryDto) {
-    console.log(data)
     return this.categoriesService.create(data);
   }
 
