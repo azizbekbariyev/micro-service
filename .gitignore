@@ -1,0 +1,3 @@
+# masalan: assets/.gitignore ichida
+*
+!.gitignore
