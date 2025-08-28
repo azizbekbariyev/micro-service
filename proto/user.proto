@@ -1,0 +1,146 @@
+syntax = "proto3";
+
+package user;
+
+service UserServiceGrpc {
+    rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+    rpc GetAllUsers(GetAllUsersRequest) returns (GetAllUsersResponse);
+    rpc GetUserById(GetUserByIdRequest) returns (GetUserByIdResponse);
+    rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
+    rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
+    rpc FindByLink(FindByLinkRequest) returns (FindByLinkResponse);
+}
+
+message User {
+    int32 id = 1;
+    string firstName = 2;
+    string lastName = 3;
+    string userName = 4;
+    string email = 5;
+    string role = 6;
+    string hashedPassword = 7;
+    string isActive = 8;
+    string hashedRefreshToken = 9;
+    string activationLink = 10;
+    string phone = 11;
+}
+
+message CreateUserRequest {
+    string firstName = 1;
+    string lastName = 2;
+    string userName = 3;
+    string email = 4;
+    string role = 5;
+    string hashedPassword = 6;
+    string phone = 7;
+}
+
+message CreateUserResponse {
+    User user = 1;
+}
+
+message GetAllUsersRequest {}
+
+message GetAllUsersResponse {
+    repeated User users = 1;
+}
+
+message GetUserByIdRequest {
+    int32 id = 1;
+}
+message GetUserByIdResponse {
+    User user = 1;
+}
+
+message UpdateUserRequest {
+    int32 id = 1;
+    string firstName = 2;
+    string lastName = 3;
+    string userName = 4;
+    string email = 5;
+    string role = 6;
+    string hashedPassword = 7;
+    string isActive = 8;
+    string hashedRefreshToken = 9;
+    string activationLink = 10;
+    string phone = 11;
+}
+
+message UpdateUserResponse {
+    User user = 1;
+}
+
+message DeleteUserRequest {
+    int32 id = 1;
+}
+
+message DeleteUserResponse {
+    int32 id = 1;
+}
+
+message FindByLinkRequest {
+    string link = 1;
+}
+
+message FindByLinkResponse {
+    User user = 1;
+}
+
+service SubscriptionsServiceGrpc {
+    rpc CreateSubscription(CreateSubscriptionRequest) returns (CreateSubscriptionResponse);
+    rpc GetAllSubscriptions(GetAllSubscriptionsRequest) returns (GetAllSubscriptionsResponse);
+    rpc GetSubscription(GetSubscriptionByIdRequest) returns (GetSubscriptionByIdResponse);
+    rpc UpdateSubscription(UpdateSubscriptionRequest) returns (UpdateSubscriptionResponse);
+    rpc DeleteSubscription(DeleteSubscriptionRequest) returns (DeleteSubscriptionResponse);
+}
+
+message Subscription {
+    int32 id = 1;
+    string createdAt = 2;
+    bool isActive = 3;
+    int32 userId = 4;
+    int32 authorId = 5;
+}
+
+message CreateSubscriptionRequest {
+    bool isActive = 1;
+    int32 userId = 2;
+    int32 authorId = 3;
+}
+
+message CreateSubscriptionResponse {
+    Subscription subscription = 1;
+}
+
+message GetAllSubscriptionsRequest {}
+
+message GetAllSubscriptionsResponse {
+    repeated Subscription subscriptions = 1;
+}
+
+message GetSubscriptionByIdRequest {
+    int32 id = 1;
+}
+
+message GetSubscriptionByIdResponse {
+    Subscription subscription = 1;
+}
+
+message UpdateSubscriptionRequest {
+    int32 id = 1;
+    bool isActive = 2;
+    int32 userId = 3;
+    int32 authorId = 4;
+}
+
+message UpdateSubscriptionResponse {
+    Subscription subscription = 1;
+}
+
+message DeleteSubscriptionRequest {
+    int32 id = 1;
+}
+
+message DeleteSubscriptionResponse {
+    Subscription subscription = 1;
+}
