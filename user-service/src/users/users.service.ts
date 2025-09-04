@@ -28,7 +28,6 @@ export class UsersService {
 
   async findOne(id: number) {
     const user = await this.userRepository.findOneBy({id});
-    console.log("user", user)
     return {user}
   }
 

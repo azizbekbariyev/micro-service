@@ -35,7 +35,7 @@ export class AuthController {
         refreshToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
         user: {
           id: 1,
-          email: "user@hospital.com",
+          email: "azizbekbariyev35@gmail.com",
           fullName: "Dr. John Smith",
           role: "user",
           is_active: true,

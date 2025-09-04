@@ -9,7 +9,9 @@ export class Like {
     @Column()
     userId: number;
 
+    @Column()
+    articleId: number;
+
     @ManyToOne(() => Article, article => article.likes)
-    @JoinColumn({ name: 'articleId' })
     article: Article;
 }

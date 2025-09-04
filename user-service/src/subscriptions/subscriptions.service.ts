@@ -31,8 +31,12 @@ export class SubscriptionsService {
     } else if (author.role !== 'author') {
       throw new Error('User is not an author');
     }
-    const subscription = this.subscriptionRepository.create(createSubscriptionDto)
-    const savedSubscription = await this.subscriptionRepository.save(subscription);
+    const subscription = this.subscriptionRepository.create(
+      createSubscriptionDto,
+    );
+    const savedSubscription =
+      await this.subscriptionRepository.save(subscription);
+    console.log('Subscription', savedSubscription);
     return { savedSubscription };
   }
 
@@ -45,19 +49,23 @@ export class SubscriptionsService {
     const subscription = await this.subscriptionRepository.findOne({
       where: { id },
     });
-    return {subscription};
+    return { subscription };
   }
 
   async update(id: number, updateSubscriptionDto: UpdateSubscriptionDto) {
-    if(updateSubscriptionDto.authorId){
-      const autor = await this.usersService.findOne(updateSubscriptionDto.authorId);
-      if(autor.user && autor.user.role !== 'author'){
+    if (updateSubscriptionDto.authorId) {
+      const autor = await this.usersService.findOne(
+        updateSubscriptionDto.authorId,
+      );
+      if (autor.user && autor.user.role !== 'author') {
         throw new Error('User is not an author');
       }
     }
-    if(updateSubscriptionDto.userId){
-      const user = await this.usersService.findOne(updateSubscriptionDto.userId);
-      if(user.user && user.user.role === 'author'){
+    if (updateSubscriptionDto.userId) {
+      const user = await this.usersService.findOne(
+        updateSubscriptionDto.userId,
+      );
+      if (user.user && user.user.role === 'author') {
         throw new Error('User is an author');
       }
     }
@@ -65,11 +73,11 @@ export class SubscriptionsService {
       id,
       updateSubscriptionDto,
     );
-    return {subscription};
+    return { subscription };
   }
 
   async remove(id: number) {
     await this.subscriptionRepository.delete(id);
-    return id;
+    return { id };
   }
 }

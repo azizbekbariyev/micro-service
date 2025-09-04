@@ -107,7 +107,7 @@ message DeleteLikeRequest {
 }
 
 message DeleteLikeResponse {
-    Like like = 1;
+    int32 id = 1;
 }
 
 service CommentsServiceGrpc {

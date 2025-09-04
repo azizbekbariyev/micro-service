@@ -28,12 +28,11 @@ export class CommentsService {
       this.client.getService<UserServiceClient>('UserServiceGrpc');
   }
   async create(createCommentDto: CreateCommentDto) {
-    const user:any = await firstValueFrom(this.userServiceClient.GetUserById({id: createCommentDto.userId}));
-    console.log("User", user)
-    if (!user) {
-      throw new Error('User not found');
+    const user:any = await firstValueFrom(this.userServiceClient.GetUserById({id: createCommentDto.userId})) as {user: {id: number, role: string}};
+    if (!user || !user.user.id) {
+      throw new Error('User not found')
     }
-    if(user.role === 'author'){
+    if(user.user.role === 'author'){
       throw new Error('User is an author');
     }
     const article = this.articlesService.findOne(createCommentDto.articleId);

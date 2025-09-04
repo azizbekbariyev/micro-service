@@ -170,5 +170,5 @@ message DeleteSubscriptionRequest {
 }
 
 message DeleteSubscriptionResponse {
-    Subscription subscription = 1;
+    int32 id = 1;
 }

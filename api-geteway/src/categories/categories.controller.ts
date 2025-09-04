@@ -17,13 +17,6 @@ import { JwtAuthGuard } from 'src/common/guards/user.guard';
 import { RolesGuard } from 'src/common/guards/role.guard';
 import { Roles } from 'src/common/decorators/roles-auth.decorator';
 
-interface CategoryResponse {
-  id: number;
-  name: string;
-  description?: string;
-  createdAt: string;
-}
-
 @ApiTags('categories')
 @Controller('categories')
 export class CategoriesController {

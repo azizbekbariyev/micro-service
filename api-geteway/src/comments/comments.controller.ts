@@ -32,36 +32,36 @@ export class CommentsController {
   constructor(private readonly commentsService: CommentsService) {}
 
   @Post()
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('user', 'admin')
-  @ApiBearerAuth()
+  // @UseGuards(JwtAuthGuard, RolesGuard)
+  // @Roles('user', 'admin')
+  // @ApiBearerAuth()
   @ApiOperation({ summary: 'Create new comment' })
   create(@Body() createCommentDto: CreateCommentDto): Observable<CommentResponse> {
     return this.commentsService.create(createCommentDto);
   }
 
   @Get()
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('user', 'admin')
-  @ApiBearerAuth()
+  // @UseGuards(JwtAuthGuard, RolesGuard)
+  // @Roles('user', 'admin')
+  // @ApiBearerAuth()
   @ApiOperation({ summary: 'Get all comments' })
   findAll(): Observable<CommentResponse[]> {
     return this.commentsService.findAll();
   }
 
   @Get(':id')
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('user', 'admin')
-  @ApiBearerAuth()
+  // @UseGuards(JwtAuthGuard, RolesGuard)
+  // @Roles('user', 'admin')
+  // @ApiBearerAuth()
   @ApiOperation({ summary: 'Get comment by ID' })
   findOne(@Param('id', ParseIntPipe) id: number): Observable<CommentResponse> {
     return this.commentsService.findOne(id);
   }
 
   @Patch(':id')
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('admin')
-  @ApiBearerAuth()
+  // @UseGuards(JwtAuthGuard, RolesGuard)
+  // @Roles('admin')
+  // @ApiBearerAuth()
   @ApiOperation({ summary: 'Update comment' })
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -71,9 +71,9 @@ export class CommentsController {
   }
 
   @Delete(':id')
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('admin')
-  @ApiBearerAuth()
+  // @UseGuards(JwtAuthGuard, RolesGuard)
+  // @Roles('admin')
+  // @ApiBearerAuth()
   @ApiOperation({ summary: 'Delete comment' })
   remove(@Param('id', ParseIntPipe) id: number): Observable<CommentResponse> {
     return this.commentsService.remove(id);

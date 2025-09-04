@@ -20,7 +20,6 @@ export class UsersController {
 
   @GrpcMethod('UserServiceGrpc', 'GetUserById')
   findOne(data:{id:number}) {
-    console.log("Data", data.id)
     return this.usersService.findOne(data.id);
   }
 

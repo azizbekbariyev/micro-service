@@ -3,7 +3,7 @@ import { IsEmail, IsString, MinLength, IsNotEmpty } from "class-validator";
 
 export class LoginDto {
   @ApiProperty({
-    example: "user@hospital.com",
+    example: "azizbekbariyev35@gmail.com",
     description: "User email address",
     required: true,
   })
@@ -12,7 +12,7 @@ export class LoginDto {
   email: string;
 
   @ApiProperty({
-    example: "password123",
+    example: "hashed_password_here",
     description: "User password. Must be at least 6 characters.",
     required: true,
     minLength: 6,
