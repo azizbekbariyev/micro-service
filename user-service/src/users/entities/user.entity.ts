@@ -14,7 +14,7 @@ export class User {
   lastName: string;
 
   @Column({ unique: true })
-  userName: string;
+  username: string;
 
   @Column({ unique: true })
   email: string;
@@ -41,9 +41,9 @@ export class User {
   @Column({ default: uuid.v4() })
   activationLink: string;
 
-  @OneToMany(() => Subscription, subscription => subscription.authorId)
+  @OneToMany(() => Subscription, (subscription) => subscription.authorId)
   authoredSubscriptions: Subscription[];
 
-  @OneToMany(() => Subscription, subscription => subscription.userId)
+  @OneToMany(() => Subscription, (subscription) => subscription.userId)
   subscribedSubscriptions: Subscription[];
 }

@@ -17,6 +17,7 @@ export class UsersService {
       ...createUserDto,
       hashedPassword: hashed_password
     })
+    console.log(createUserDto)
     const user = await this.userRepository.save(newUser);
     return {user}
   }

@@ -26,6 +26,7 @@ export class UsersService {
       this.client.getService<UserServiceClientGrpc>('UserServiceGrpc'); 
   }
   create(createUserDto: CreateUserDto) {
+    console.log(createUserDto)
     return this.userServiceClient.CreateUser(createUserDto);
   }
 
